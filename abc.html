@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helpigo-website</title>
+    <link rel="shortcut icon" href="icon.jpg" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #2563eb;
+            --secondary: #10b981;
+            --dark: #1f2937;
+            --light: #f9fafb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .service-card {
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-tab {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .category-tab:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .category-tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer.open {
+            max-height: 300px;
+        }
+
+        .floating-button {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <img src="icon.jpg" alt="HomePro logo - modern house icon with blue gradient" class="h-8 w-8 transition-transform duration-300 hover:scale-150">
+                        <span class="ml-2 text-xl font-bold text-gray-800">Helpigo</span>
+                    </div>
+                    <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
+                        <a href="#home" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="#services" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium">Services</a>
+                        <a href="#how-it-works" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium">How It Works</a>
+                        <a href="#about" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium">About</a>
+                        <a href="contact.html" class="text-gray-700 hover:text-blue-600 px-3 py-2 text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="flex items-center">
+                <a href="login.html">  <button class="hidden md:block bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium transition duration-300">
+                        Login
+                    </button></a>
+                    <button class="md:hidden text-gray-500 hover:text-gray-700 focus:outline-none" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button></a>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden">
+                <div class="px-2 pt-2 pb-3 space-y-1">
+                    <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">Home</a>
+                    <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">Services</a>
+                    <a href="#how-it-works" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">How It Works</a>
+                    <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">About</a>
+                    <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-blue-600 hover:bg-gray-50">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Quality Home Services at Your Doorstep</h1>
+                    <p class="text-xl mb-8">Book trusted professionals for all your home needs - cleaning, repairs, maintenance, and more!</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="booking.html">   <button class="bg-white text-blue-600 hover:bg-gray-100 px-6 py-3 rounded-lg font-semibold transition duration-300">
+                            Book a Service
+                        </button></a> 
+                        <button class="border-2 border-white hover:bg-white hover:text-blue-600 px-6 py-3 rounded-lg font-semibold transition duration-300">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 relative">
+                    <img src="main.jpg" alt="Happy handyman and homeowner shaking hands in a modern living room" class="rounded-lg shadow-xl">
+                    <div class="absolute -bottom-2 -right-5 bg-yellow-400 text-gray-800 p-4 rounded-lg shadow-lg hidden md:block">
+                        <div class="flex items-center">
+                            <div class="bg-white p-2 rounded-full mr-3">
+                                <i class="fas fa-star text-yellow-500"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold">4.9/5</p>
+                                <p class="text-xs">Average Rating</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Indicators -->
+    <section class="bg-white py-10 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div>
+                    <div class="text-3xl font-bold text-blue-600 mb-2">5000+</div>
+                    <div class="text-gray-600">Happy Customers</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-blue-600 mb-2">200+</div>
+                    <div class="text-gray-600">Trusted Pros</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-blue-600 mb-2">50+</div>
+                    <div class="text-gray-600">Services</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold text-blue-600 mb-2">24/7</div>
+                    <div class="text-gray-600">Customer Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Our Services</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">From minor repairs to major renovations, we've got you covered with quality professionals</p>
+            </div>
+
+            <!-- Categories Tabs -->
+            <div class="flex overflow-x-auto pb-4 mb-8 scrollbar-hide">
+                <div class="flex space-x-2 mx-auto">
+                    <div class="category-tab active px-4 py-2 rounded-full bg-white shadow-sm mr-2" onclick="filterServices('all')">All Services</div>
+                    <div class="category-tab px-4 py-2 rounded-full bg-white shadow-sm mr-2" onclick="filterServices('cleaning')">Cleaning</div>
+                    <div class="category-tab px-4 py-2 rounded-full bg-white shadow-sm mr-2" onclick="filterServices('repairs')">Repairs</div>
+                    <div class="category-tab px-4 py-2 rounded-full bg-white shadow-sm mr-2" onclick="filterServices('installation')">Installation</div>
+                    <div class="category-tab px-4 py-2 rounded-full bg-white shadow-sm mr-2" onclick="filterServices('maintenance')">Maintenance</div>
+                </div>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="servicesContainer">
+                <!-- Maid Service -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden" data-category="cleaning">
+                    <div class="h-48 overflow-hidden">
+                        <img src="maid.jpg" alt="Professional maid cleaning a modern living room with eco-friendly products" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-xl font-semibold text-gray-800">Maid Service</h3>
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full">Popular</span>
+                        </div>
+                        <p class="text-gray-600 mt-2">Professional cleaning for your home</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-blue-600 font-bold">$50-$200</span>
+                            <button class="text-sm bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-1 rounded-full transition duration-300" onclick="showServiceModal('Maid Service')">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plumber -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden" data-category="repairs">
+                    <div class="h-48 overflow-hidden">
+                        <img src="plumbing.webp" alt="Professional plumber fixing a kitchen sink with modern tools" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800">Plumbing</h3>
+                        <p class="text-gray-600 mt-2">Fix leaks, install fixtures, and more</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-blue-600 font-bold">$80-$300</span>
+                            <button class="text-sm bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-1 rounded-full transition duration-300" onclick="showServiceModal('Plumbing')">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Electrician -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden" data-category="repairs">
+                    <div class="h-48 overflow-hidden">
+                        <img src="electrical.jpg" alt="Certified electrician installing new wiring in a modern home" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800">Electrical</h3>
+                        <p class="text-gray-600 mt-2">Safe and reliable electrical services</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-blue-600 font-bold">$70-$250</span>
+                            <button class="text-sm bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-1 rounded-full transition duration-300" onclick="showServiceModal('Electrical')">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carpenter -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden" data-category="repairs">
+                    <div class="h-48 overflow-hidden">
+                        <img src="carpenter.jpeg" alt="Skilled carpenter crafting custom wooden furniture in a workshop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800">Carpentry</h3>
+                        <p class="text-gray-600 mt-2">Custom woodwork and repairs</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-blue-600 font-bold">$65-$200</span>
+                            <button class="text-sm bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-1 rounded-full transition duration-300" onclick="showServiceModal('Carpentry')">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HVAC -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden" data-category="repairs">
+                    <div class="h-48 overflow-hidden">
+                        <img src="ac.avif" alt="HVAC technician servicing an air conditioning unit on a sunny day" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800">HVAC</h3>
+                        <p class="text-gray-600 mt-2">Heating, ventilation, and AC services</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-blue-600 font-bold">$90-$350</span>
+                            <button class="text-sm bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-1 rounded-full transition duration-300" onclick="showServiceModal('HVAC')">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painting -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden" data-category="installation">
+                    <div class="h-48 overflow-hidden">
+                        <img src="painting.jpg" alt="Professional painters working on interior walls with modern paint equipment" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800">Painting</h3>
+                        <p class="text-gray-600 mt-2">Interior and exterior painting</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-blue-600 font-bold">$100-$500</span>
+                            <button class="text-sm bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-1 rounded-full transition duration-300" onclick="showServiceModal('Painting')">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Landscaping -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden" data-category="maintenance">
+                    <div class="h-48 overflow-hidden">
+                        <img src="garden.webp" alt="Gardener trimming hedges in a beautifully landscaped backyard" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-gray-800">Landscaping</h3>
+                        <p class="text-gray-600 mt-2">Lawn care and garden maintenance</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-blue-600 font-bold">$60-$250</span>
+                            <button class="text-sm bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-1 rounded-full transition duration-300" onclick="showServiceModal('Landscaping')">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Handyman -->
+                <div class="service-card bg-white rounded-lg shadow-md overflow-hidden" data-category="repairs">
+                    <div class="h-48 overflow-hidden">
+                        <img src="repair.avif" alt="Versatile handyman assembling furniture in a bright home environment" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-xl font-semibold text-gray-800">Handyman</h3>
+                            <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">New</span>
+                        </div>
+                        <p class="text-gray-600 mt-2">Versatile repair and installation</p>
+                        <div class="mt-4 flex items-center justify-between">
+                            <span class="text-blue-600 font-bold">$55-$150/hr</span>
+                            <button class="text-sm bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-1 rounded-full transition duration-300" onclick="showServiceModal('Handyman')">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <button class="px-6 py-3 border-2 border-blue-500 text-blue-600 hover:bg-blue-500 hover:text-white rounded-lg font-semibold transition duration-300">
+                    View All Services (50+)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">How Helpigo Works</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Get professional services in just a few simple steps</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="text-center">
+                    <div class="flex justify-center mb-6">
+                        <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center">
+                            <i class="fas fa-search text-blue-600 text-2xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Find Your Service</h3>
+                    <p class="text-gray-600">Browse our wide range of home services and select what you need</p>
+                </div>
+                <div class="text-center">
+                    <div class="flex justify-center mb-6">
+                        <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center">
+                            <i class="fas fa-calendar-check text-blue-600 text-2xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Schedule Appointment</h3>
+                    <p class="text-gray-600">Pick a date and time that works best for you</p>
+                </div>
+                <div class="text-center">
+                    <div class="flex justify-center mb-6">
+                        <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center">
+                            <i class="fas fa-home text-blue-600 text-2xl"></i>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Enjoy Your Service</h3>
+                    <p class="text-gray-600">Relax while our verified professionals take care of everything</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="md:flex items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-6">Why Choose Helpigo?</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="flex">
+                            <div class="flex-shrink-0 bg-blue-100 rounded-full w-10 h-10 flex items-center justify-center mr-4">
+                                <i class="fas fa-shield-alt text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-1">Verified Professionals</h3>
+                                <p class="text-gray-600">All our service providers undergo strict background checks and verification</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="flex-shrink-0 bg-blue-100 rounded-full w-10 h-10 flex items-center justify-center mr-4">
+                                <i class="fas fa-dollar-sign text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-1">Transparent Pricing</h3>
+                                <p class="text-gray-600">No hidden fees - see upfront costs before booking</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex">
+                            <div class="flex-shrink-0 bg-blue-100 rounded-full w-10 h-10 flex items-center justify-center mr-4">
+                                <i class="fas fa-hand-holding-heart text-blue-600"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-1">Satisfaction Guarantee</h3>
+                                <p class="text-gray-600">We stand behind our services with a 100% satisfaction guarantee</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 relative">
+                    <img src="big.webp" alt="Smiling service professional explaining work details to satisfied homeowner" class="rounded-lg shadow-xl w-full">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-lg shadow-lg hidden md:block">
+                        <div class="flex items-center">
+                            <div class="bg-blue-500 text-white p-3 rounded-full mr-4">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800">Need Help?</h4>
+                                <p class="text-gray-600 text-sm">Call our support team 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">What Our Customers Say</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Don't just take our word for it. Here's what our customers have to say</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/50x50" alt="Portrait of satisfied customer Sarah J." class="w-12 h-12 rounded-full object-cover">
+                        <div class="ml-3">
+                            <h4 class="font-semibold">Sarah J.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The plumber arrived right on time and fixed my leaking faucet in no time. Very professional and courteous!"</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/50x50" alt="Portrait of happy customer Michael T." class="w-12 h-12 rounded-full object-cover">
+                        <div class="ml-3">
+                            <h4 class="font-semibold">Michael T.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"I've used HomePro for multiple services and they never disappoint. The electrician did an excellent job installing my new lighting fixtures."</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/50x50" alt="Portrait of loyal customer Lisa M." class="w-12 h-12 rounded-full object-cover">
+                        <div class="ml-3">
+                            <h4 class="font-semibold">Lisa M.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The weekly cleaning service has been a lifesaver. My home has never been cleaner and I have more free time to spend with my family."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 hero-gradient text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold mb-6">Ready to Book Your Service?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Join thousands of satisfied customers who trust HomePro for their home service needs</p>
+            <button class="bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 rounded-lg font-semibold text-lg transition duration-300 shadow-lg floating-button">
+                Get Started Today
+            </button>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    
+    
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Cleaning</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Plumbing</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Electrical</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Carpentry</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">About Us</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Careers</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Blog</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Press</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Help Center</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Safety</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Terms</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Privacy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Follow Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <div class="mt-6">
+                        <h4 class="text-sm font-semibold mb-2">Download Our App</h4>
+                        <div class="flex space-x-2">
+                            <a href="#">
+                                
